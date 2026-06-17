@@ -1,0 +1,47 @@
+<div id="ui">
+골드: <span id="gold">100</span>
+생명: <span id="life">20</span>
+웨이브: <span id="wave">1</span>
+<br>
+<button onclick="selected='rifle'">소총병(25)</button>
+<button onclick="selected='veteran'">베테랑(75)</button>
+<button onclick="selected='mg'">기관총병(50)</button>
+</div>if(type==="rifle"){
+this.range=100;
+this.damage=2;
+this.rate=60;
+this.color="blue";
+}
+
+if(type==="veteran"){
+this.range=120;
+this.damage=4;
+this.rate=40;
+this.color="gold";
+}
+
+if(type==="mg"){
+this.range=130;
+this.damage=1;
+this.rate=10;
+this.color="red";
+}draw(){
+ctx.fillStyle=this.color;
+ctx.beginPath();
+ctx.arc(this.x,this.y,15,0,Math.PI*2);
+ctx.fill();
+}if(selected==="veteran" && gold>=75){
+gold-=75;
+towers.push(new Tower(x,y,"veteran"));
+}if(type==="tiger"){
+this.hp=100;
+this.maxHp=100;
+this.speed=0.4;
+this.reward=150;
+}ctx.fillStyle="lime";
+ctx.fillRect(
+this.x-15,
+this.y-20,
+(this.hp/this.maxHp)*30,
+4
+);document.getElementById("wave").textContent=wave;
